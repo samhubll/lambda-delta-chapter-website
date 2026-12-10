@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import '../../styles/secrete.css';
+import '../../styles/secret.css';
 import secretF25 from '../../assets/videos/secret-videos/secret-F25.mov';
 import F26Bonfire from '../../assets/videos/secret-videos/F26_Bonfire.MP4';
+import ChapDye from '../../assets/videos/secret-videos/ChapDye-web.mp4';
+import Halloweekend1 from '../../assets/videos/secret-videos/Halloweekend1-web.mp4';
+import Halloweekend2 from '../../assets/videos/secret-videos/Halloweekend2-web.mp4';
 
 const SecretePage = () => {
   const [displayedText, setDisplayedText] = useState('');
@@ -19,9 +22,10 @@ const SecretePage = () => {
 
   const typingSpeed = 50;
 
-  const videos = [secretF25, F26Bonfire];
+  //Add / Remove vids from this by adding the title and variable name
 
-  const videoTitles = ['Fall 2025', 'Fall 2026 Bonfire'];
+  const videos = [secretF25, F26Bonfire, ChapDye, Halloweekend1, Halloweekend2];
+  const videoTitles = ['Fall 2025', 'Fall 2026 Bonfire', 'Fall 2026 Chapter Dye Tournament', 'Fall 2026 Halloweekend Pt1', 'Fall 2026 Halloweekend Pt2'];
 
   useEffect(() => {
     if (msgIdx < msgs.length) {
