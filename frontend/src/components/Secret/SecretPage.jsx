@@ -24,19 +24,15 @@ const SecretePage = () => {
 
   //Add / Remove vids from this by adding the title and variable name
 
-  const videos = [secretF25, 
-    F26Bonfire, 
-    ChapDye, 
-    Halloweekend1, 
-    Halloweekend2
-  ];
+  const videos = [secretF25, F26Bonfire, ChapDye, Halloweekend1, Halloweekend2];
 
-  const videoTitles = ['Fall 2025',
-     'Fall 2026 Bonfire',
-      'Fall 2026 Chapter Dye Tournament',
-       'Fall 2026 Halloweekend Pt1',
-        'Fall 2026 Halloweekend Pt2'
-      ];
+  const videoTitles = [
+    'Fall 2025',
+    'Fall 2026 Bonfire',
+    'Fall 2026 Chapter Dye Tournament',
+    'Fall 2026 Halloweekend Pt1',
+    'Fall 2026 Halloweekend Pt2',
+  ];
 
   useEffect(() => {
     if (msgIdx < msgs.length) {
@@ -73,12 +69,7 @@ const SecretePage = () => {
           {videos.map((videoSrc, index) => (
             <div key={index} className="video-item">
               <h1 className="video-title"> {videoTitles[index]} </h1>
-              <video
-                key={index}
-                className="secret-video"
-                controls
-                playsInline
-              >
+              <video key={index} className="secret-video" controls playsInline>
                 <source src={videoSrc} type="video/mp4" />
                 <source src={videoSrc} type="video/quicktime" />
                 Your browser does not support the video tag.
