@@ -25,7 +25,18 @@ const Members = () => {
   }, []);
 
   // Group members by committee
-  const headTable = data.filter((m) => inCommittee(m, 'HT'));
+  // Head Table is shown in officer rank order, regardless of spreadsheet row order
+  const HEAD_TABLE_ORDER = ['consul', 'pro consul', 'annotator'];
+  const headTableRank = (member) => {
+    const positions = member.positions.map((p) => p.trim().toLowerCase());
+    const ranks = HEAD_TABLE_ORDER.map((title, i) =>
+      positions.includes(title) ? i : Infinity
+    );
+    return Math.min(...ranks);
+  };
+  const headTable = data
+    .filter((m) => inCommittee(m, 'HT'))
+    .sort((a, b) => headTableRank(a) - headTableRank(b));
   const executive = data.filter(
     (m) => inCommittee(m, 'EC') && !inCommittee(m, 'HT')
   );

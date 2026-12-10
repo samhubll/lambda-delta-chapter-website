@@ -1,5 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import '../../styles/secrete.css';
+import '../../styles/secret.css';
+import secretF25 from '../../assets/videos/secret-videos/secret-F25.mov';
+import F26Bonfire from '../../assets/videos/secret-videos/F26_Bonfire.MP4';
+import ChapDye from '../../assets/videos/secret-videos/ChapDye-web.mp4';
+import Halloweekend1 from '../../assets/videos/secret-videos/Halloweekend1-web.mp4';
+import Halloweekend2 from '../../assets/videos/secret-videos/Halloweekend2-web.mp4';
+
 const SecretePage = () => {
   const [displayedText, setDisplayedText] = useState('');
   const [msg, setMsg] = useState('');
@@ -14,11 +20,19 @@ const SecretePage = () => {
     'Bidding you Godspeed, my brothers, I greet you forever in the sacred bonds of Sigma Chi!',
   ];
 
-  const typingSpeed = 100;
+  const typingSpeed = 50;
 
-  const videos = [];
+  //Add / Remove vids from this by adding the title and variable name
 
-  const videoTitles = ['Fall 2025', 'Spring 2025'];
+  const videos = [secretF25, F26Bonfire, ChapDye, Halloweekend1, Halloweekend2];
+
+  const videoTitles = [
+    'Fall 2025',
+    'Fall 2026 Bonfire',
+    'Fall 2026 Chapter Dye Tournament',
+    'Fall 2026 Halloweekend Pt1',
+    'Fall 2026 Halloweekend Pt2',
+  ];
 
   useEffect(() => {
     if (msgIdx < msgs.length) {
@@ -55,21 +69,13 @@ const SecretePage = () => {
           {videos.map((videoSrc, index) => (
             <div key={index} className="video-item">
               <h1 className="video-title"> {videoTitles[index]} </h1>
-              <video
-                key={index}
-                className="secret-video"
-                controls
-                autoPlay={index === 0}
-              >
+              <video key={index} className="secret-video" controls playsInline>
                 <source src={videoSrc} type="video/mp4" />
+                <source src={videoSrc} type="video/quicktime" />
                 Your browser does not support the video tag.
               </video>
             </div>
           ))}
-        </div>
-        <h1 className="video-title">{videoTitles[videoTitles.length - 1]}</h1>
-        <div className="coming-soon-card">
-          <p className="coming-soon-holder">Coming Soon ...</p>
         </div>
         <div className="inventor-note">
           <p>
